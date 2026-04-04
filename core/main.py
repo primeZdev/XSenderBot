@@ -3,6 +3,7 @@ from core.db import crud
 from core.service.nitter import get_tweets_from_nitter
 from bot.service.channel import send_post_to_channel
 from bot.loader import bot
+from bot.config.env import TIME_TO_SLEEP
 
 
 async def main():
@@ -14,4 +15,4 @@ async def main():
                 if send_post:
                     crud.update_last_post_id(ac.username, post["id"])
 
-        await asyncio.sleep(60)
+        await asyncio.sleep(TIME_TO_SLEEP)
