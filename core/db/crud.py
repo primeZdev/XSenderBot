@@ -1,4 +1,4 @@
-from core.db.model import Acounts, Posts
+from core.db.model import Acounts
 from core.db.engin import get_db
 
 db = next(get_db())
@@ -23,3 +23,11 @@ def delete_account(username: str):
 
 def get_accounts():
     return db.query(Acounts).all()
+
+def update_last_post_id(username: str, post_id: str):
+    account = db.query(Acounts).filter(Acounts.username == username).first()
+    if account:
+        account.last_post_id = post_id
+        db.commit()
+        return True
+    return False
