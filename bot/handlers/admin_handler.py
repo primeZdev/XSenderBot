@@ -22,6 +22,7 @@ router.callback_query.filter(lambda call: call.from_user.id in ADMINS_IDS)
 
 class AdminStates(StatesGroup):
     waiting_username = State()
+    waiting_name = State()
     waiting_username_delete = State()
 
 
@@ -43,8 +44,17 @@ async def add_account_callback(call: CallbackQuery, state: FSMContext):
 @router.message(AdminStates.waiting_username)
 async def process_username(message: Message, state: FSMContext):
     username = message.text.strip()
-    crud.add_account(username)
-    await message.answer(f"Account '{username}' has been added.")
+    await state.update_data(username=username)
+    await message.answer("Enter a name for this account:")
+    await state.set_state(AdminStates.waiting_name)
+
+
+@router.message(AdminStates.waiting_name)
+async def process_name(message: Message, state: FSMContext):
+    name = message.text.strip()
+    username = (await state.get_data())["username"]
+    crud.add_account(username, name)
+    await message.answer(f"Account '{username}' has been added with name '{name}'.")
     await state.clear()
 
 

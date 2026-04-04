@@ -11,13 +11,11 @@ NITTER_INSTANCES = [
 ]
 
 
-def get_tweets_from_nitter(username):
+def get_tweets_from_nitter(username) -> dict:
     for instance in NITTER_INSTANCES:
         rss_url = f"{instance}/{username}/rss"
 
         try:
-            print(f"Trying: {instance}...")
-
             headers = {
                 "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
             }
@@ -41,7 +39,6 @@ def get_tweets_from_nitter(username):
                         "author": username,
                     }
 
-                    print(f"✅ Success from: {instance}")
                     return tweet
                 else:
                     print(f"❌ No tweets found from: {instance}")
