@@ -36,9 +36,9 @@ func Load() Config {
 		panic("CHANNEL_ID is required")
 	}
 
-	sleepSeconds, err := strconv.Atoi(strings.TrimSpace(os.Getenv("TIME_TO_SLEEP")))
-	if err != nil || sleepSeconds <= 0 {
-		sleepSeconds = 1800
+	sleepMinutes, err := strconv.Atoi(strings.TrimSpace(os.Getenv("TIME_TO_SLEEP")))
+	if err != nil || sleepMinutes < 20 {
+		sleepMinutes = 20
 	}
 
 	dbPath, err := filepath.Abs(filepath.Join("data", "xsenderbot.db"))
@@ -50,7 +50,7 @@ func Load() Config {
 		BotToken:    token,
 		AdminIDs:    adminIDs,
 		ChannelID:   channelID,
-		TimeToSleep: time.Duration(sleepSeconds) * time.Second,
+		TimeToSleep: time.Duration(sleepMinutes) * time.Minute,
 		DBPath:      dbPath,
 	}
 }

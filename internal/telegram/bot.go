@@ -343,7 +343,6 @@ func (b *Bot) SendPostToChannel(name string, post *nitter.Post) error {
 	if err != nil {
 		return err
 	}
-	log.Printf("Post sent to channel => [%s:%s]", name, post.ID)
 	return nil
 }
 

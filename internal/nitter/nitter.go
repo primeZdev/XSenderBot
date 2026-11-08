@@ -2,7 +2,6 @@ package nitter
 
 import (
 	"fmt"
-	"log"
 	"regexp"
 	"strings"
 	"time"
@@ -26,17 +25,13 @@ type Post struct {
 }
 
 func FetchLatestPost(username string) (*Post, error) {
-	log.Printf("[nitter] fetching latest post for %s", username)
 	for _, instance := range instances {
 		rssURL := fmt.Sprintf("%s/%s/rss", strings.TrimRight(instance, "/"), strings.TrimSpace(username))
-		log.Printf("[nitter] trying instance=%s url=%s", instance, rssURL)
 		feed, err := gofeed.NewParser().ParseURL(rssURL)
 		if err != nil {
-			log.Printf("[nitter] parse failed for %s on %s: %v", username, instance, err)
 			continue
 		}
 		if feed == nil || len(feed.Items) == 0 {
-			log.Printf("[nitter] no items for %s on %s", username, instance)
 			continue
 		}
 
@@ -64,11 +59,9 @@ func FetchLatestPost(username string) (*Post, error) {
 			Author: username,
 			Images: images,
 		}
-		log.Printf("[nitter] fetched post for %s => id=%s text=%q images=%d", username, post.ID, post.Text, len(post.Images))
 		return post, nil
 	}
 
-	log.Printf("[nitter] no valid post found for %s from all instances", username)
 	return nil, nil
 }
 
