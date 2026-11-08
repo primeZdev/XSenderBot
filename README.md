@@ -1,14 +1,13 @@
 <p align="center">
-  <img
-    src="media/XsenderBot.gif"
-    width="700"
-    height="100"
-    style="object-fit: cover; object-position: center;"
-    alt="XSenderBot GIF"
-  >
+  <img src="media/XsenderBot.gif" width="640" alt="XSenderBot GIF">
+  <br>
+  <a href="https://github.com/primeZdev/XSenderBot/releases" target="_blank">
+    <img src="https://img.shields.io/github/v/release/primeZdev/XSenderBot?include_prereleases" alt="Release Version">
+  </a>
 </p>
 
-# XSenderBot
+<h1 align="center">XSenderBot</h1>
+
 
 A Go Telegram bot that watches configured X/Twitter accounts and forwards new posts to a Telegram channel.
 
