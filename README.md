@@ -1,3 +1,13 @@
+<p align="center">
+  <img
+    src="media/XsenderBot.gif"
+    width="700"
+    height="100"
+    style="object-fit: cover; object-position: center;"
+    alt="XSenderBot GIF"
+  >
+</p>
+
 # XSenderBot
 
 A Go Telegram bot that watches configured X/Twitter accounts and forwards new posts to a Telegram channel.
