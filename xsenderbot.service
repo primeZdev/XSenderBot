@@ -1,0 +1,15 @@
+[Unit]
+Description=XSenderBot Telegram Bot
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/xsenderbot
+EnvironmentFile=/opt/xsenderbot/.env
+ExecStart=/opt/xsenderbot/xsenderbot
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

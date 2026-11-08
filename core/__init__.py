@@ -1,1 +1,0 @@
-from core.service.nitter import get_tweets_from_nitter
