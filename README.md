@@ -4,12 +4,19 @@
   <a href="https://github.com/primeZdev/XSenderBot/releases" target="_blank">
     <img src="https://img.shields.io/github/v/release/primeZdev/XSenderBot?include_prereleases" alt="Release Version">
   </a>
+  <a href="https://t.me/IranXDaily" target="_blank">
+    <img src="https://img.shields.io/badge/Sponsor-IranXDaily-229ED9?logo=telegram&logoColor=white" alt="Sponsor">
+  </a>
 </p>
 
 <h1 align="center">XSenderBot</h1>
 
 
 A Go Telegram bot that watches configured X/Twitter accounts and forwards new posts to a Telegram channel.
+
+## Sponsor
+
+This project is sponsored by [IranXDaily](https://t.me/IranXDaily).
 
 ## Requirements
 - Ubuntu 22.04/24.04 server
