@@ -146,7 +146,9 @@ func (b *Bot) handleText(msg *tgbotapi.Message) error {
 		flow.username = username
 		flow.mode = "add_name"
 		b.flows[msg.From.ID] = flow
-		_, err := b.client.Send(tgbotapi.NewMessage(msg.Chat.ID, "2. Enter the display name for this account (optional):"))
+		nameMsg := tgbotapi.NewMessage(msg.Chat.ID, "2. Enter the display name for this account (optional):")
+		nameMsg.ReplyMarkup = cancelKeyboard()
+		_, err := b.client.Send(nameMsg)
 		return err
 	case "add_name":
 		name := strings.TrimSpace(msg.Text)
@@ -235,9 +237,6 @@ func (b *Bot) sendAdminMenu(chatID int64) error {
 			tgbotapi.NewInlineKeyboardButtonData("❌ Delete Account", "menu:delete_account"),
 			tgbotapi.NewInlineKeyboardButtonData("🔗 Channel Button", "menu:set_channel_button"),
 		),
-		tgbotapi.NewInlineKeyboardRow(
-			tgbotapi.NewInlineKeyboardButtonData("🚫 Cancel", "menu:cancel"),
-		),
 	)
 
 	msg := tgbotapi.NewMessage(chatID, "<b>Admin Panel</b>\nChoose an action:")
@@ -250,6 +249,7 @@ func (b *Bot) sendAdminMenu(chatID int64) error {
 func (b *Bot) startAddAccount(chatID int64, userID int64) error {
 	b.flows[userID] = userFlow{mode: "add_username"}
 	msg := tgbotapi.NewMessage(chatID, "1. Enter the X/Twitter username to add:\nExample: @elonmusk or elonmusk")
+	msg.ReplyMarkup = cancelKeyboard()
 	_, err := b.client.Send(msg)
 	return err
 }
@@ -257,8 +257,17 @@ func (b *Bot) startAddAccount(chatID int64, userID int64) error {
 func (b *Bot) startDeleteAccount(chatID int64, userID int64) error {
 	b.flows[userID] = userFlow{mode: "delete_username"}
 	msg := tgbotapi.NewMessage(chatID, "Enter the X/Twitter username to delete:\nExample: @elonmusk or elonmusk")
+	msg.ReplyMarkup = cancelKeyboard()
 	_, err := b.client.Send(msg)
 	return err
+}
+
+func cancelKeyboard() tgbotapi.InlineKeyboardMarkup {
+	return tgbotapi.NewInlineKeyboardMarkup(
+		tgbotapi.NewInlineKeyboardRow(
+			tgbotapi.NewInlineKeyboardButtonData("🚫 Cancel", "menu:cancel"),
+		),
+	)
 }
 
 func (b *Bot) startSetChannelButton(chatID int64, userID int64) error {
@@ -298,7 +307,7 @@ func (b *Bot) viewAccounts(chatID int64) error {
 
 func (b *Bot) SendPostToChannel(name string, post *nitter.Post) error {
 	buttonLabel, buttonURL := b.db.GetChannelButton()
-	text := fmt.Sprintf("<b>◟𝕏◝ | New post from: #%s</b>\n ↳ %s\n\n%s\n\n", name, post.Date.Format("2006-01-02"), truncate(post.Text, 4000))
+	text := fmt.Sprintf("<b>◟𝕏◝ | New post from: #%s</b>\n\n%s\n\n", name, truncate(post.Text, 4000))
 	link := fmt.Sprintf("https://x.com/%s/status/%s", post.Author, post.ID)
 	inlineKeyboard := tgbotapi.NewInlineKeyboardMarkup(
 		tgbotapi.NewInlineKeyboardRow(
